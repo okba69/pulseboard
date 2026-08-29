@@ -1,0 +1,36 @@
+{
+  "name": "pulseboard",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && npm run api:typecheck && vite build",
+    "preview": "vite preview",
+    "api:test": "vitest run",
+    "api:typecheck": "tsc -p apps/api/tsconfig.json --noEmit",
+    "db:test": "vitest run packages/db/src",
+    "db:typecheck": "tsc -p packages/db/tsconfig.json --noEmit",
+    "api:dev": "tsx watch apps/api/src/server.ts",
+    "db:provision": "tsx apps/api/src/provision.ts"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "fastify": "^5.12.1",
+    "lucide-react": "latest",
+    "pg": "^8.23.0",
+    "react": "latest",
+    "react-dom": "latest",
+    "typescript": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^26.3.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "pg-mem": "^3.0.14",
+    "tsx": "^4.23.12",
+    "vitest": "^4.1.11"
+  }
+}
