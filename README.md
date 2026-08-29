@@ -26,11 +26,14 @@ Le dépôt contient une démo locale fonctionnelle avec :
 • recherche et filtres ;
 • roadmap de démonstration ;
 • compte démo local ;
+• création locale d’un espace SaaS créateur avec champs obligatoires ;
+• tableau de bord créateur ;
+• gestion locale des suggestions, statuts, priorités et colonnes de roadmap ;
+• réponses officielles, avancées, publication locale et aperçu public ;
+• export JSON et historique local ;
 • fondations API et authentification pour le pilote.
 
-Le back office complet du créateur de SaaS est spécifié dans `docs/prompt-produit.md` et constitue la prochaine brique fonctionnelle.
-
-Les données de démonstration restent locales au navigateur. Aucune donnée client réelle ne doit être ajoutée au dépôt.
+Le mode créateur est explicitement local : les données restent dans le navigateur et ne constituent pas encore une persistance serveur multi-tenant. L’API Fastify et PostgreSQL restent la cible du pilote.
 
 ## Démarrage local
 

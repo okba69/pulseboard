@@ -3,7 +3,7 @@ import { ArrowRight, Building2, CheckCircle2, Filter, Search, Sparkles } from 'l
 import './directory.css';
 import { PublicSaaSWorkspace } from './PublicSaaSWorkspace';
 
-type SaaSDirectoryProps = { openDemo: () => void; openAuth: () => void };
+type SaaSDirectoryProps = { openDemo: () => void; openAuth: () => void; openCreator: () => void };
 
 export type SaaSCard = {
   name: string;
@@ -42,7 +42,7 @@ function publicSlugFromLocation(): string | null {
   }
 }
 
-export function SaaSDirectory({ openDemo, openAuth }: SaaSDirectoryProps) {
+export function SaaSDirectory({ openDemo, openAuth, openCreator }: SaaSDirectoryProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('Tous');
   const [selectedSaaS, setSelectedSaaS] = useState<SaaSCard | null>(() => findSaaSBySlug(publicSlugFromLocation()));
@@ -82,7 +82,7 @@ export function SaaSDirectory({ openDemo, openAuth }: SaaSDirectoryProps) {
           <p>Découvrez les SaaS qui partagent leurs idées, leurs choix et leurs prochaines avancées avec les personnes qui les utilisent.</p>
           <div className="directory-actions">
             <button className="primary" onClick={() => setSelectedSaaS(saasExamples[0])}>Voir un espace démo <ArrowRight size={17} /></button>
-            <button className="directory-secondary-action" onClick={openAuth}><Building2 size={16} /> Créer l’espace de mon SaaS</button>
+            <button className="directory-secondary-action" onClick={openCreator}><Building2 size={16} /> Créer l’espace de mon SaaS</button>
           </div>
         </div>
         <div className="directory-hero-card" aria-label="Aperçu d'une avancée SaaS">
